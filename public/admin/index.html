@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#100c09">
+<title>Estoque — Varanda Pôr do Sol</title>
+<style>
+:root{--bg:#100c09;--panel:#211810;--panel2:#2a1d13;--gold:#f4bd62;--orange:#d98235;--cream:#fff4e3;--muted:#c8b8a5;--line:#4a3524;--ok:#2f9e5e;--okd:#1f6e40;--off:#b3361f;--offd:#7a1f12}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input{font:inherit}
+.brand{font-weight:900;letter-spacing:.5px;color:var(--gold);font-size:14px;text-transform:uppercase}
+
+/* Login */
+#login{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px}
+.card{width:100%;max-width:420px;background:linear-gradient(160deg,#261b13,#1b130e);border:1px solid rgba(211,160,98,.28);border-radius:20px;padding:26px 22px;box-shadow:0 18px 50px #0006}
+.card h1{font:700 27px Georgia,serif;margin:8px 0 6px}
+.card p{margin:0 0 18px;color:var(--muted);line-height:1.5;font-size:15px}
+.field{position:relative;margin-bottom:12px}
+.field input{width:100%;height:54px;padding:0 84px 0 16px;border-radius:12px;border:1px solid #65482e;background:#100c09;color:var(--cream);font-size:18px}
+.field input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.eye{position:absolute;right:6px;top:6px;height:42px;padding:0 12px;border:0;border-radius:9px;background:#2a1c10;color:var(--gold);font-weight:800;font-size:13px;cursor:pointer}
+.primary{width:100%;height:54px;border:0;border-radius:12px;background:linear-gradient(135deg,#f5c46e,#d98a3c);color:#211307;font-weight:900;font-size:17px;cursor:pointer}
+.primary:disabled{opacity:.6}
+.erro{min-height:22px;margin:10px 2px 0;color:#ff9c86;font-size:14px;line-height:1.4}
+
+/* Painel */
+#painel{max-width:720px;margin:0 auto;padding:0 14px 90px}
+.top{position:sticky;top:0;z-index:5;margin:0 -14px;padding:12px 14px;background:rgba(16,12,9,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,189,98,.18)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{margin:2px 0 0;font:700 22px Georgia,serif}
+.ghost{height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#1c140e;color:var(--cream);font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tools{display:grid;gap:10px;margin-top:10px}
+.buscabox{margin-top:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#1c140e;border:1px solid var(--line);border-radius:14px}
+.tab{height:44px;border:0;border-radius:10px;background:transparent;color:#e9d9c5;font-weight:800;font-size:15px;cursor:pointer}
+.tab[aria-pressed="true"]{background:linear-gradient(135deg,#f5c46e,#d98a3c);color:#211307}
+.busca{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid #65482e;background:#100c09;color:var(--cream);font-size:16px}
+.meta{display:flex;justify-content:space-between;gap:10px;margin:14px 2px 4px;color:var(--muted);font-size:13px}
+.meta b{color:var(--cream)}
+h2.cat{margin:22px 2px 10px;font:700 18px Georgia,serif;color:var(--gold)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;margin-bottom:10px;background:linear-gradient(160deg,#261b13,#1b130e);border:1px solid rgba(211,160,98,.23);border-radius:16px}
+.item.off{border-color:#7a1f12;background:linear-gradient(160deg,#2c1713,#1d110e)}
+.nome{font-weight:800;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.dica{margin-top:3px;font-size:12px;color:var(--muted)}
+.tg{flex:0 0 auto;min-width:132px;height:52px;padding:0 14px;border:0;border-radius:14px;font-weight:900;font-size:15px;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 14px #0005}
+.tg.ok{background:linear-gradient(135deg,var(--ok),var(--okd))}
+.tg.off{background:linear-gradient(135deg,var(--off),var(--offd))}
+.tg:disabled{opacity:.6}
+.tg:active{transform:scale(.97)}
+.vazio{padding:26px 10px;text-align:center;color:var(--muted);line-height:1.5}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;max-width:min(92vw,440px);padding:13px 16px;border-radius:12px;background:#2a1c10;border:1px solid var(--gold);color:var(--cream);font-size:14px;line-height:1.4;box-shadow:0 12px 36px #000a;pointer-events:none}
+.toast.erro-t{border-color:#d4543a;background:#3a1812}
+</style>
+</head>
+<body>
+
+<main id="login" hidden>
+  <form class="card" id="formLogin" autocomplete="on">
+    <div class="brand">Varanda Pôr do Sol</div>
+    <h1>Controle de estoque</h1>
+    <p>Área exclusiva do proprietário. Digite a senha para continuar.</p>
+    <div class="field">
+      <input id="senha" name="password" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required>
+      <button class="eye" type="button" id="olho" aria-label="Mostrar ou ocultar a senha">Mostrar</button>
+    </div>
+    <button class="primary" type="submit" id="entrar">Entrar</button>
+    <div class="erro" id="erroLogin" role="alert" aria-live="polite"></div>
+  </form>
+</main>
+
+<main id="painel" hidden>
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <div class="brand">Varanda Pôr do Sol</div>
+        <h1>Estoque</h1>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a class="ghost" href="/" target="_blank" rel="noopener">Ver site</a>
+        <button class="ghost" id="sair" type="button">Sair</button>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Filtro">
+        <button class="tab" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button class="tab" type="button" data-filtro="esgotados" aria-pressed="false" id="tabEsg">Esgotados</button>
+      </div>
+    </div>
+  </header>
+  <div class="buscabox"><input class="busca" id="busca" type="search" placeholder="Buscar produto..." aria-label="Buscar produto" autocomplete="off"></div>
+  <div class="meta"><span id="resumo"></span><span id="hora"></span></div>
+  <div id="lista"></div>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+  var TOKEN_KEY='varanda_admin_token';
+  var memToken=null;
+  var catalogo=[];          // [{categoria, itens:[{id,nome,disponivel,salvando}]}]
+  var filtro='todos', busca='';
+  var toastTimer, carregando=false;
+
+  var $=function(id){return document.getElementById(id)};
+
+  /* ---------- sessão ---------- */
+  function lerToken(){
+    try{
+      var t=JSON.parse(localStorage.getItem(TOKEN_KEY)||'null');
+      if(t&&t.token&&t.exp>Date.now())return t.token;
+    }catch(e){}
+    if(memToken&&memToken.exp>Date.now())return memToken.token;
+    return null;
+  }
+  function gravarToken(token,exp){
+    memToken={token:token,exp:exp};
+    try{localStorage.setItem(TOKEN_KEY,JSON.stringify(memToken))}catch(e){}
+  }
+  function limparToken(){
+    memToken=null;
+    try{localStorage.removeItem(TOKEN_KEY)}catch(e){}
+  }
+
+  function mostrarLogin(msg){
+    $('painel').hidden=true;$('login').hidden=false;
+    $('erroLogin').textContent=msg||'';
+    $('senha').value='';
+    setTimeout(function(){$('senha').focus()},50);
+  }
+  function mostrarPainel(){
+    $('login').hidden=true;$('painel').hidden=false;
+  }
+  function sair(msg){
+    limparToken();catalogo=[];
+    mostrarLogin(msg||'');
+  }
+
+  /* ---------- avisos ---------- */
+  function toast(msg,erro){
+    var el=$('toast');
+    el.textContent=msg;
+    el.className='toast'+(erro?' erro-t':'');
+    el.hidden=false;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){el.hidden=true},2600);
+  }
+
+  /* ---------- API ---------- */
+  function api(caminho,opcoes){
+    opcoes=opcoes||{};
+    var token=lerToken();
+    var h={'content-type':'application/json'};
+    if(token)h['authorization']='Bearer '+token;
+    return fetch(caminho,{method:opcoes.method||'GET',headers:h,body:opcoes.body,cache:'no-store'}).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(d){
+        if(r.status===401&&token){var e=new Error('sessao');e.sessao=true;throw e;}
+        if(!r.ok){var e2=new Error(d.erro||'Erro');e2.status=r.status;e2.msg=d.erro;throw e2;}
+        return d;
+      });
+    });
+  }
+
+  /* ---------- login ---------- */
+  $('olho').addEventListener('click',function(){
+    var i=$('senha');var ver=i.type==='password';
+    i.type=ver?'text':'password';this.textContent=ver?'Ocultar':'Mostrar';
+  });
+  $('formLogin').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var senha=$('senha').value;
+    if(!senha)return;
+    var btn=$('entrar');btn.disabled=true;btn.textContent='Entrando...';
+    $('erroLogin').textContent='';
+    fetch('/api/admin-login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({senha:senha}),cache:'no-store'})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(d){return {r:r,d:d}})})
+      .then(function(x){
+        if(x.r.ok&&x.d.token){
+          gravarToken(x.d.token,x.d.expiraEm);
+          $('senha').value='';
+          mostrarPainel();
+          carregar();
+        }else{
+          $('erroLogin').textContent=x.d.erro||'Não foi possível entrar. Tente novamente.';
+          $('senha').select();
+        }
+      })
+      .catch(function(){$('erroLogin').textContent='Sem conexão. Verifique a internet e tente de novo.'})
+      .then(function(){btn.disabled=false;btn.textContent='Entrar'});
+  });
+  $('sair').addEventListener('click',function(){sair('Você saiu.')});
+
+  /* ---------- lista ---------- */
+  function carregar(silencioso){
+    if(carregando)return;
+    carregando=true;
+    return api('/api/admin-estoque').then(function(d){
+      catalogo=d.catalogo.map(function(c){
+        return {categoria:c.categoria,itens:c.itens.map(function(i){return {id:i.id,nome:i.nome,disponivel:i.disponivel,salvando:false}})};
+      });
+      $('hora').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+      desenhar();
+    }).catch(function(e){
+      if(e.sessao)sair('Sua sessão expirou. Entre novamente.');
+      else if(!silencioso)toast('Não foi possível carregar o estoque. Verifique a internet.',true);
+    }).then(function(){carregando=false});
+  }
+
+  function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+
+  function desenhar(){
+    var host=$('lista');host.textContent='';
+    var total=0,esg=0,mostrados=0;
+    var q=norm(busca.trim());
+    catalogo.forEach(function(c){
+      c.itens.forEach(function(i){total++;if(!i.disponivel)esg++});
+      var itens=c.itens.filter(function(i){
+        if(filtro==='esgotados'&&i.disponivel)return false;
+        if(q&&norm(i.nome).indexOf(q)===-1)return false;
+        return true;
+      });
+      if(!itens.length)return;
+      mostrados+=itens.length;
+      var h=document.createElement('h2');h.className='cat';h.textContent=c.categoria;host.appendChild(h);
+      itens.forEach(function(i){host.appendChild(linha(i))});
+    });
+    if(!mostrados){
+      var v=document.createElement('div');v.className='vazio';
+      v.textContent=filtro==='esgotados'&&!q?'Nenhum produto esgotado no momento.':'Nenhum produto encontrado.';
+      host.appendChild(v);
+    }
+    $('resumo').innerHTML='';
+    var b=document.createElement('b');b.textContent=esg;
+    $('resumo').appendChild(b);
+    $('resumo').appendChild(document.createTextNode((esg===1?' esgotado de ':' esgotados de ')+total+' produtos'));
+    $('tabEsg').textContent=esg?'Esgotados ('+esg+')':'Esgotados';
+  }
+
+  function linha(i){
+    var d=document.createElement('div');d.className='item'+(i.disponivel?'':' off');
+    var info=document.createElement('div');
+    var n=document.createElement('div');n.className='nome';n.textContent=i.nome;
+    var dica=document.createElement('div');dica.className='dica';
+    dica.textContent=i.disponivel?'Clientes podem pedir':'Clientes não conseguem pedir';
+    info.appendChild(n);info.appendChild(dica);
+    var b=document.createElement('button');b.type='button';
+    b.className='tg '+(i.disponivel?'ok':'off');
+    b.textContent=i.disponivel?'✓ Disponível':'✕ Esgotado';
+    b.disabled=i.salvando;
+    b.setAttribute('aria-label',i.nome+': '+(i.disponivel?'disponível. Tocar para marcar como esgotado':'esgotado. Tocar para reativar'));
+    b.addEventListener('click',function(){alternar(i)});
+    d.appendChild(info);d.appendChild(b);
+    return d;
+  }
+
+  function alternar(i){
+    if(i.salvando)return;
+    var novo=!i.disponivel;
+    i.salvando=true;i.disponivel=novo;desenhar();
+    api('/api/admin-estoque',{method:'POST',body:JSON.stringify({id:i.id,disponivel:novo})}).then(function(){
+      toast(novo?i.nome+' voltou ao estoque.':i.nome+' marcado como esgotado.');
+    }).catch(function(e){
+      i.disponivel=!novo;
+      if(e.sessao)sair('Sua sessão expirou. Entre novamente.');
+      else toast('Não foi possível salvar. Tente de novo.',true);
+    }).then(function(){i.salvando=false;if(!$('painel').hidden)desenhar()});
+  }
+
+  /* ---------- filtros ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
+    t.addEventListener('click',function(){
+      filtro=t.getAttribute('data-filtro');
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
+      desenhar();
+    });
+  });
+  $('busca').addEventListener('input',function(){busca=this.value;desenhar()});
+
+  /* ---------- atualização automática (caso outro aparelho altere) ---------- */
+  function ocupado(){return catalogo.some(function(c){return c.itens.some(function(i){return i.salvando})})}
+  setInterval(function(){if(!document.hidden&&!$('painel').hidden&&!ocupado())carregar(true)},30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&!$('painel').hidden&&!ocupado())carregar(true)});
+
+  /* ---------- início ---------- */
+  if(lerToken()){mostrarPainel();carregar()}else mostrarLogin('');
+})();
+</script>
+</body>
+</html>
